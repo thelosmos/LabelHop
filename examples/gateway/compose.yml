@@ -1,0 +1,44 @@
+# The host that runs Traefik.
+services:
+  traefik:
+    image: traefik:v3.8
+    restart: unless-stopped
+    command:
+      # The hub's socket replaces /var/run/docker.sock. It covers this host too.
+      - --providers.docker.endpoint=unix:///run/labelhop/docker.sock
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - labelhop:/run/labelhop:ro
+    networks: [proxy, hub]
+
+  hub:
+    image: labelhop
+    build: ../..
+    command: hub
+    restart: unless-stopped
+    ports:
+      # Remote agents connect here. Bound to the LAN address because Docker's
+      # published ports bypass host firewalls such as ufw.
+      - "${LAN_IP:?set it to this host's LAN address, for example 192.168.1.10}:7443:7443"
+    networks: [hub]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - labelhop:/run/labelhop
+      - hub-data:/data # The hub's private key and the list of agents. Keep it.
+
+networks:
+  proxy: # Your local apps join this one, as usual.
+    name: proxy
+  hub: # Traefik and the hub only. Remote apps are reachable from here.
+
+volumes:
+  labelhop:
+  hub-data:

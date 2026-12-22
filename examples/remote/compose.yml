@@ -1,0 +1,18 @@
+# Every other Docker host. Needs only an outbound connection to the gateway, and opens no port.
+services:
+  agent:
+    image: labelhop
+    build: ../..
+    command: agent
+    restart: unless-stopped
+    network_mode: host # Reaches containers on every bridge network without published ports.
+    read_only: true
+    tmpfs: [/run/labelhop]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      LH_HUB: ${LH_HUB:?set it to the gateway address, for example 192.168.1.10:7443}
+      LH_TOKEN: ${LH_TOKEN:?set it to the token printed by "token create"}
+      LH_EXPOSED_BY_DEFAULT: "false" # Only report containers with traefik.enable=true.
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro

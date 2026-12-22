@@ -1,0 +1,9 @@
+# An ordinary Traefik-labelled app. No published ports, no agent settings.
+services:
+  whoami:
+    image: traefik/whoami
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.whoami.rule=Host(`whoami.example.com`)
+      - traefik.http.routers.whoami.entrypoints=web
