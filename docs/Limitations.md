@@ -1,6 +1,6 @@
 # Limitations
 
-Almost everything works as it does for a container beside Traefik. These are the exceptions.
+Almost everything works as it does for a container beside Traefik, with the exceptions below.
 
 ## Losing a host takes a moment to notice
 
@@ -8,18 +8,18 @@ If a machine loses power or its network, its apps return errors for up to about 
 
 ## TCP health checks and retries
 
-The hub accepts Traefik's connection before the agent has reached the container. So:
+The hub accepts Traefik's connection before the agent has reached the container. This has two effects:
 
-- Traefik's **TCP** health check succeeds even if the container's port is closed. HTTP health checks are accurate.
-- The `retry` middleware may not retry after a failed connection, because from Traefik's side it didn't fail.
+- Traefik's TCP health check succeeds even if the container's port is closed. HTTP health checks are accurate.
+- The `retry` middleware may not retry after a failed connection, because Traefik sees that connection as successful.
 
 ## UDP
 
-UDP travels inside a TCP connection. On a LAN this is rarely noticeable. When packets are lost, they arrive late instead of never, which suits DNS better than games or calls.
+UDP travels inside a TCP connection. On a LAN this is rarely noticeable. A lost packet is sent again and arrives late, which is fine for DNS but worse for games or calls.
 
 ## macvlan and rootless Docker
 
-The example agent uses the host's network, from which containers on macvlan networks and in rootless Docker can't be reached. Instead of `network_mode: host`, attach the agent to a Docker network that it shares with the apps:
+The example agent uses the host's network, and it can't reach containers on macvlan networks or in rootless Docker from there. Instead of `network_mode: host`, attach the agent to a Docker network that it shares with the apps:
 
 ```yaml
 services:
@@ -31,19 +31,19 @@ networks:
     external: true
 ```
 
-The agent then picks that network for containers that are on several.
+If a container is on several networks, the agent then uses the shared one.
 
 ## `server.url` labels
 
-`loadbalancer.server.url` is resolved from the Traefik host, not from the app's host. Use `loadbalancer.server.port` for containers.
+Traefik connects to `loadbalancer.server.url` from the Traefik host, not from the app's host. Use `loadbalancer.server.port` for containers.
 
 ## `useBindPortIP`
 
-This Traefik option has no effect on remote containers. They are reached through the hub in any case.
+This Traefik option has no effect on remote containers. Traefik always reaches them through the hub.
 
 ## Swarm
 
-Swarm services aren't covered, only containers. Traefik's separate Swarm provider keeps working beside the hub.
+LabelHop covers containers but not Swarm services. Traefik's separate Swarm provider keeps working beside the hub.
 
 ## Tested versions
 

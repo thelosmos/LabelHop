@@ -1,8 +1,8 @@
 # LabelHop
 
-One Traefik, containers on many Docker hosts, ordinary `traefik.*` labels.
+LabelHop lets one Traefik route to containers on many Docker hosts, using ordinary `traefik.*` labels.
 
-An **agent** on each remote host opens one encrypted connection to a **hub** next to Traefik. Container discovery and application traffic both use that connection, so remote apps publish no ports. Traefik itself is unmodified.
+Each remote host runs an agent, which opens one encrypted connection to a hub next to Traefik. Container discovery and application traffic both use that connection, so remote apps don't have to publish any ports. You don't need to modify Traefik.
 
 ```
  browser ──▶ Traefik ──▶ hub ◀══ TLS 1.3, dialled by the agent ══ agent ──▶ app
@@ -10,7 +10,7 @@ An **agent** on each remote host opens one encrypted connection to a **hub** nex
                 └─ Docker API ─┘ (Unix socket, read-only)           └─ Docker socket
 ```
 
-The hub offers Traefik a Docker API that lists the containers of every host. Traefik's own Docker provider reads the labels, so routers, middlewares, `name@docker` references, health checks, default rules, constraints, load balancing, TCP and UDP behave as they do for local containers. For a remote container, the hub replaces the address and ports with its own and forwards what arrives there.
+The hub gives Traefik a Docker API that lists the containers on every host. Traefik's own Docker provider reads the labels from it, so routers, middlewares, `name@docker` references, health checks, default rules, constraints, load balancing, TCP and UDP behave as they do for local containers. For a remote container, the hub replaces the address and ports with its own and forwards what arrives there.
 
 ## Documentation
 
@@ -40,8 +40,8 @@ docker compose up -d
 docker compose exec hub /labelhop token create media-server
 ```
 
-On each remote host, with the image loaded, `LH_HUB` and `LH_TOKEN` go into `examples/remote/.env`, and `docker compose up -d` starts the agent. Then label your apps as usual.
+On each remote host, load the image, put `LH_HUB` and `LH_TOKEN` in `examples/remote/.env`, and start the agent with `docker compose up -d`. Then label your apps as usual.
 
 ## License
 
-[MIT](LICENSE). The multiplexing library [go-yamux](https://github.com/libp2p/go-yamux) that it builds on is under the Mozilla Public License 2.0.
+LabelHop is under the [MIT license](LICENSE). It uses the multiplexing library [go-yamux](https://github.com/libp2p/go-yamux), which is under the Mozilla Public License 2.0.

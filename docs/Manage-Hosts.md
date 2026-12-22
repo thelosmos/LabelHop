@@ -8,7 +8,7 @@ Run these on the Traefik host, in the directory of the Compose file that has the
 docker compose exec hub /labelhop token create media-server
 ```
 
-Names have 1 to 63 lowercase letters, digits or hyphens. Use one token per host. If two hosts share one, they keep disconnecting each other.
+A name can have 1 to 63 lowercase letters, digits or hyphens. Create a separate token for each host, because two hosts that share one keep disconnecting each other.
 
 Then follow [Getting started, step 4](Getting-Started.md#4-copy-the-image-and-the-agents-files-to-the-remote-host).
 
@@ -27,7 +27,7 @@ docker compose exec hub /labelhop token list
 docker compose exec hub /labelhop token revoke media-server
 ```
 
-Its connection and its routes are gone within a few seconds, and the token stops working for good. On the host itself, `docker compose down` in the agent's directory removes the agent.
+The host's connection and routes are gone within a few seconds, and the token stops working for good. To remove the agent as well, run `docker compose down` in its directory on that host.
 
 ## Replace a token
 
@@ -38,15 +38,15 @@ docker compose exec hub /labelhop token revoke media-server
 docker compose exec hub /labelhop token create media-server
 ```
 
-Put the new token in the agent's `.env` and run `docker compose up -d --no-build` there. The host's apps are unavailable in between.
+Put the new token in the agent's `.env` and run `docker compose up -d --no-build` there. The host's apps are unavailable until the agent reconnects.
 
 ## Take a host down for maintenance
 
-Run `docker compose stop` in the agent's directory. Traefik drops the host's routes at once, instead of sending requests to a machine that is about to disappear. `docker compose start` brings them back.
+Run `docker compose stop` in the agent's directory. Traefik drops the host's routes at once, so it doesn't send requests to a machine that is about to go down. `docker compose start` brings them back.
 
 ## Keep the token out of `.env`
 
-Put the token in a file, and pass that instead:
+You can put the token in a file and pass that instead:
 
 ```yaml
 services:
@@ -61,4 +61,4 @@ secrets:
     file: ./token.txt
 ```
 
-Remove the `LH_TOKEN` line from the service when you do.
+If you do this, remove the `LH_TOKEN` line from the service.

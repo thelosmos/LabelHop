@@ -1,6 +1,6 @@
 # Configuration
 
-All settings are environment variables. The program reads no configuration file.
+All settings are environment variables. There is no configuration file.
 
 ## Agent
 
@@ -13,7 +13,7 @@ All settings are environment variables. The program reads no configuration file.
 | `LH_HOST_ADDRESS` | `127.0.0.1` | Where the agent reaches containers that use host networking |
 | `LH_SERVER_NAME` | host part of `LH_HUB` | TLS server name. Needed only [behind Traefik's own port](#let-agents-in-through-port-443) with an IP address in `LH_HUB` |
 
-The agent only decides what it reports. Traefik still applies its own `exposedByDefault` and `constraints`.
+These settings only control what the agent reports. Traefik still applies its own `exposedByDefault` and `constraints`.
 
 ## Hub
 
@@ -56,7 +56,7 @@ The program is `/labelhop` in the container.
 
 ## Let agents in through port 443
 
-To avoid opening 7443, let Traefik pass the agents' connections on without decrypting them. Remove `ports` from the hub and add these labels, using a name that resolves to the Traefik host:
+If you don't want to open port 7443, Traefik can pass the agents' connections on without decrypting them. Remove `ports` from the hub and add these labels, using a name that resolves to the Traefik host:
 
 ```yaml
     labels:
@@ -68,4 +68,4 @@ To avoid opening 7443, let Traefik pass the agents' connections on without decry
       - traefik.tcp.services.agents.loadbalancer.server.port=7443
 ```
 
-Agents then use `LH_HUB=agents.example.com:443`. They depend on Traefik being up, which their apps do anyway.
+Agents then use `LH_HUB=agents.example.com:443`. This makes the agents depend on Traefik being up, but so do the apps they serve.

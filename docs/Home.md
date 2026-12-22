@@ -1,15 +1,12 @@
 # LabelHop documentation
 
-LabelHop lets the Traefik you already run route to containers on your other Docker hosts. You label those containers exactly as you would on the Traefik host, and you publish no ports for them.
+LabelHop lets the Traefik you already run route to containers on your other Docker hosts. You label those containers exactly as you would on the Traefik host, and you don't have to publish any ports for them.
 
-It is one program with two roles:
-
-- The **hub** runs in a container beside Traefik.
-- An **agent** runs in a container on every other Docker host. It connects to the hub over your LAN, and that encrypted connection carries everything.
+It is one program with two roles. The hub runs in a container beside Traefik, and an agent runs in a container on every other Docker host. Each agent connects to the hub over your LAN, and everything between the two travels over that encrypted connection.
 
 ## Start here
 
-1. [Getting started](Getting-Started.md): from nothing to a working remote app. If Traefik is already running, do [Add to an existing Traefik](Add-to-an-Existing-Traefik.md) in place of step 2.
+1. [Getting started](Getting-Started.md): set up Traefik, the hub and a first remote app. If you already run Traefik, follow [Add to an existing Traefik](Add-to-an-Existing-Traefik.md) instead of step 2.
 2. [Label your apps](Label-Your-Apps.md): examples to copy for web, HTTPS, middlewares, TCP, UDP and load balancing.
 3. [Manage hosts](Manage-Hosts.md): add, list and remove hosts, and replace tokens.
 
