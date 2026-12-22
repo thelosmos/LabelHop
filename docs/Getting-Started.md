@@ -1,0 +1,127 @@
+# Getting started
+
+This sets up a Traefik host and one remote host, then opens an app that runs on the remote one.
+
+## Before you begin
+
+You need:
+
+- Docker with the Compose plugin on both machines (`docker compose version` prints a version)
+- Git on the Traefik host
+- both machines on the same LAN, and the **LAN address** of the Traefik host
+
+The examples use `192.168.1.10` for the Traefik host and `media-server` for the remote one. Replace them with yours.
+
+> Already running Traefik? Do step 1, then [Add to an existing Traefik](Add-to-an-Existing-Traefik.md), and come back for step 3.
+
+## 1. Get the code and build the image
+
+On the **Traefik host**:
+
+```sh
+git clone https://github.com/thelosmos/LabelHop.git
+cd LabelHop
+docker build -t labelhop .
+```
+
+## 2. Start Traefik and the hub
+
+Still on the **Traefik host**:
+
+```sh
+cd examples/gateway
+echo "LAN_IP=192.168.1.10" > .env
+docker compose up -d
+```
+
+Check it:
+
+```sh
+docker compose ps
+```
+
+After about 15 seconds, `hub` shows `healthy`. If it doesn't, see [Troubleshooting](Troubleshooting.md).
+
+## 3. Create a token for the remote host
+
+On the **Traefik host**, in the directory of your Compose file:
+
+```sh
+docker compose exec hub /labelhop token create media-server
+```
+
+It prints one line that starts with `lh1.media-server.` Copy the whole line. It is shown only once. Treat it like a password.
+
+## 4. Copy the image and the agent's files to the remote host
+
+The repository is private, so the easiest way is to send over what you built. On the **Traefik host**, in the `LabelHop` directory:
+
+```sh
+docker save labelhop | ssh you@media-server docker load
+scp -r examples/remote you@media-server:labelhop-agent
+```
+
+If the two machines have different processors, such as a PC and a Raspberry Pi, clone the repository on the remote host and build the image there instead.
+
+## 5. Start the agent
+
+On the **remote host**:
+
+```sh
+cd labelhop-agent
+nano .env
+```
+
+Put these two lines in the file, with your address and token:
+
+```
+LH_HUB=192.168.1.10:7443
+LH_TOKEN=lh1.media-server.…
+```
+
+Then:
+
+```sh
+chmod 600 .env
+docker compose up -d --no-build
+docker compose logs agent
+```
+
+The log should contain `Connected to the hub`.
+
+## 6. Try an app
+
+On the **remote host**, start the example app. It publishes no ports:
+
+```sh
+docker compose -f whoami.yml up -d
+```
+
+From any machine on the LAN, ask Traefik for it:
+
+```sh
+curl -H "Host: whoami.example.com" http://192.168.1.10
+```
+
+You should see lines such as `Hostname: …`. That answer came from the remote host, through Traefik.
+
+On the **Traefik host**, you can see what is connected:
+
+```sh
+docker compose exec hub /labelhop status
+```
+
+```
+HOST           STATE    FROM                 VERSION
+media-server   online   192.168.1.20:46024   dev
+
+HOST           CONTAINER                 STATE     PORTS (CONTAINER -> HUB)
+media-server   labelhop-agent-whoami-1   running   80/tcp -> 21015
+```
+
+Remove the example with `docker compose -f whoami.yml down`.
+
+## Next
+
+- [Label your apps](Label-Your-Apps.md)
+- Repeat steps 3 to 5 for each further host, with a new name and token
