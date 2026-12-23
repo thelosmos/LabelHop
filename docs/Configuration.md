@@ -45,7 +45,7 @@ The program is `/labelhop` in the container.
 | `token list` | List the hosts that may join |
 | `status` | Show connected hosts and their containers. Hub only |
 | `healthcheck` | Exit with 0 if this container works. Docker runs it every 15 seconds |
-| `version` | Print the version. It is `dev` unless you build with `--build-arg VERSION=…` |
+| `version` | Print the version. It is `dev` if you built the image yourself without `--build-arg VERSION=…` |
 
 ## Ports
 

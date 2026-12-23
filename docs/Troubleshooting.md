@@ -21,6 +21,13 @@ docker compose logs agent    # on the remote host
 
 For more detail, set `LH_LOG_LEVEL` to `debug`.
 
+## The image doesn't download
+
+| The error says | Cause and fix |
+|---|---|
+| `unauthorized` or `denied` | This user isn't signed in, or the GitHub token expired or lacks `read:packages`. [Sign in again](Getting-Started.md#1-get-the-files-and-sign-in), as the user that runs `docker compose` |
+| `no matching manifest` | The machine has a 32-bit system. The image needs 64-bit Intel/AMD or ARM |
+
 ## The agent doesn't connect
 
 Look for `Not connected to the hub` in the agent's log.

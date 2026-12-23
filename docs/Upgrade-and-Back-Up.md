@@ -2,19 +2,32 @@
 
 ## Upgrade
 
-On the Traefik host, in the `LabelHop` directory:
+Read the [release notes](https://github.com/thelosmos/LabelHop/releases) first. Changes that need something from you are listed under "Breaking changes".
+
+Then run this in the hub's directory, and in the agent's directory on each remote host:
 
 ```sh
-git pull
-docker build -t labelhop .
-docker save labelhop | ssh you@media-server docker load   # for each remote host
+docker compose pull
+docker compose up -d
 ```
 
-Then run `docker compose up -d --no-build` in the hub's directory, and in the agent's directory on each host. Remote apps are interrupted for a few seconds while the containers are replaced. Tokens stay valid.
+In a Compose file that also runs other services, add the service name, `hub` or `agent`, to both commands. Remote apps are interrupted for a few seconds while the containers are replaced. Tokens stay valid.
 
-Always upgrade the hub and all agents together.
+Always upgrade the hub and all agents together. This also applies when you add a host later, because a new host downloads the newest version.
 
-To upgrade Traefik, change its image tag as usual.
+## Stay on one version
+
+The example files use the `latest` tag. To decide yourself when the version changes, write the version in the `image` line on every host:
+
+```yaml
+image: ghcr.io/thelosmos/labelhop:0.1.0
+```
+
+To upgrade, or to go back, change the number everywhere and run `docker compose up -d`.
+
+## Upgrade Traefik
+
+Change its image tag as usual.
 
 ## Back up
 

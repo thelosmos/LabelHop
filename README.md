@@ -33,14 +33,14 @@ Start with [Getting started](docs/Getting-Started.md), or [add LabelHop to the T
 On the Traefik host:
 
 ```sh
-docker build -t labelhop .
+docker login ghcr.io -u YOUR_GITHUB_USERNAME   # while the image is private
 cd examples/gateway
 echo "LAN_IP=192.168.1.10" > .env      # this host's LAN address
 docker compose up -d
 docker compose exec hub /labelhop token create media-server
 ```
 
-On each remote host, load the image, put `LH_HUB` and `LH_TOKEN` in `examples/remote/.env`, and start the agent with `docker compose up -d`. Then label your apps as usual.
+On each remote host, sign in the same way, copy over `examples/remote`, put `LH_HUB` and `LH_TOKEN` in its `.env`, and start the agent with `docker compose up -d`. Then label your apps as usual.
 
 ## Contributing
 

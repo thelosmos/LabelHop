@@ -22,8 +22,10 @@ Read the code's own documentation with `go doc -all ./internal/hub`.
 
 ```sh
 go test -race ./...
-docker build -t labelhop .
+docker build -t ghcr.io/thelosmos/labelhop:latest .
 ```
+
+The image has the name that the example files use, so `docker compose up -d` runs your build. `docker compose pull` replaces it with the published one.
 
 You don't need Docker to run the tests. `internal/hub/tunnel_test.go` runs a real hub and agent against an imitation of Docker.
 

@@ -1,8 +1,7 @@
 # Every other Docker host. Needs only an outbound connection to the gateway, and opens no port.
 services:
   agent:
-    image: labelhop
-    build: ../..
+    image: ghcr.io/thelosmos/labelhop:latest
     command: agent
     restart: unless-stopped
     network_mode: host # Reaches containers on every bridge network without published ports.

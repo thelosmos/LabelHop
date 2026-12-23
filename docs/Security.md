@@ -55,6 +55,12 @@ services:
 
 Then remove the agent's own socket mount. The drawback is that any program on that host can now read container details through port 2375, including environment variables.
 
+## The GitHub token
+
+`docker login` saves the GitHub token on each machine, by default in `~/.docker/config.json` and not encrypted. That is why it should have only the `read:packages` scope, which lets someone who steals it download your packages but not change them. If a machine is hijacked, delete the token on GitHub and create a new one.
+
+To keep it off a remote host, run `docker logout ghcr.io` there after the download. Sign in again when you upgrade.
+
 ## If a remote host is hijacked
 
 The attacker can do anything that a container's labels can do on the Traefik host:
