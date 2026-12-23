@@ -42,6 +42,10 @@ docker compose exec hub /labelhop token create media-server
 
 On each remote host, with the image loaded, `LH_HUB` and `LH_TOKEN` go into `examples/remote/.env`, and `docker compose up -d` starts the agent. Then label your apps as usual.
 
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the branches, the labels and how a version is published.
+
 ## License
 
 [MIT](LICENSE). The multiplexing library [go-yamux](https://github.com/libp2p/go-yamux) that it builds on is under the Mozilla Public License 2.0.

@@ -1,0 +1,73 @@
+name: Release
+
+# Publishes a version when a pull request with a release label is merged.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # tag and release
+  packages: write # container image
+  pull-requests: read # labels
+
+jobs:
+  check:
+    name: Look for a release label
+    runs-on: ubuntu-latest
+    outputs:
+      bump: ${{ steps.label.outputs.bump }}
+    steps:
+      - id: label
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bump=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+            --jq '.[].labels[].name | select(startswith("release: ")) | ltrimstr("release: ")')
+          case $bump in
+            "") echo "No release label, so there is nothing to release." ;;
+            major | minor | patch) echo "bump=$bump" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Expected one release label, found: $bump"; exit 1 ;;
+          esac
+
+  release:
+    name: Release
+    needs: check
+    if: needs.check.outputs.bump
+    runs-on: ubuntu-latest
+    # One at a time, so that two merges can't pick the same version.
+    concurrency:
+      group: release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # The next version depends on the existing tags.
+      - name: Work out the version
+        env:
+          BUMP: ${{ needs.check.outputs.bump }}
+        run: |
+          if [ -n "$(git tag --points-at HEAD --list 'v*')" ]; then
+            echo "::error::This commit is already released."
+            exit 1
+          fi
+          version=$(scripts/next-version.sh "$BUMP")
+          echo "Releasing $version"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go test -race ./...
+      - name: Publish the container image
+        run: |
+          image=ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')
+          echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use
+          docker buildx build --push \
+            --platform linux/amd64,linux/arm64 \
+            --build-arg "VERSION=${VERSION#v}" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --tag "$image:${VERSION#v}" --tag "$image:latest" .
+      # Last, so that a release always has its image and a failed run can be repeated.
+      - name: Create the release
+        run: gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
