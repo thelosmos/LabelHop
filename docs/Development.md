@@ -44,4 +44,4 @@ Edit the pages in `docs`. Don't edit them in the wiki, because the next publish 
 scripts/publish-wiki.sh
 ```
 
-The script needs a wiki that has at least one page. For private repositories, GitHub only offers wikis on paid plans. Turn the wiki on under **Settings → General → Features → Wikis**, then create the first page on the **Wiki** tab.
+The script needs a wiki that has at least one page. Turn the wiki on under **Settings → General → Features → Wikis**, then create the first page on the **Wiki** tab.

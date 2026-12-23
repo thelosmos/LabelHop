@@ -33,10 +33,10 @@ Change its image tag as usual.
 
 You only need to back up the `hub-data` volume, which holds the hub's private key and the list of hosts. The agents don't store anything.
 
-Find the volume's full name with `docker volume ls`. With the example setup it is `gateway_hub-data`:
+Find the volume's full name with `docker volume ls`. With the example setup it is `labelhop_hub-data`:
 
 ```sh
-docker run --rm -v gateway_hub-data:/data:ro -v "$PWD":/backup alpine \
+docker run --rm -v labelhop_hub-data:/data:ro -v "$PWD":/backup alpine \
   tar czf /backup/hub-data.tgz -C /data .
 ```
 
@@ -47,7 +47,7 @@ Keep the file private, because anyone who has the key can pose as your hub.
 With the hub stopped (`docker compose stop hub`):
 
 ```sh
-docker run --rm -v gateway_hub-data:/data -v "$PWD":/backup alpine \
+docker run --rm -v labelhop_hub-data:/data -v "$PWD":/backup alpine \
   tar xzf /backup/hub-data.tgz -C /data
 docker compose start hub
 ```

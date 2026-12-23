@@ -25,7 +25,7 @@ For more detail, set `LH_LOG_LEVEL` to `debug`.
 
 | The error says | Cause and fix |
 |---|---|
-| `unauthorized` or `denied` | This user isn't signed in, or the GitHub token expired or lacks `read:packages`. [Sign in again](Getting-Started.md#1-get-the-files-and-sign-in), as the user that runs `docker compose` |
+| `unauthorized` or `denied` | The image name is misspelled, or Docker is using an old GitHub sign-in. The name is `ghcr.io/thelosmos/labelhop`. To clear the sign-in, run `docker logout ghcr.io` |
 | `no matching manifest` | The machine has a 32-bit system. The image needs 64-bit Intel/AMD or ARM |
 
 ## The agent doesn't connect

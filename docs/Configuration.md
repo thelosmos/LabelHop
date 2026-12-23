@@ -61,7 +61,7 @@ If you don't want to open port 7443, Traefik can pass the agents' connections on
 ```yaml
     labels:
       - traefik.enable=true
-      - traefik.docker.network=gateway_hub # <project>_hub; see "docker network ls"
+      - traefik.docker.network=labelhop_hub # <project>_hub; see "docker network ls"
       - traefik.tcp.routers.agents.rule=HostSNI(`agents.example.com`)
       - traefik.tcp.routers.agents.entrypoints=websecure
       - traefik.tcp.routers.agents.tls.passthrough=true

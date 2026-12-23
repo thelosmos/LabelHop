@@ -6,7 +6,7 @@ It is one program with two roles. The hub runs in a container beside Traefik, an
 
 ## Start here
 
-1. [Getting started](Getting-Started.md): set up Traefik, the hub and a first remote app. If you already run Traefik, follow [Add to an existing Traefik](Add-to-an-Existing-Traefik.md) instead of step 2.
+1. [Getting started](Getting-Started.md): set up Traefik, the hub and a first remote app. If you already run Traefik, follow [Add to an existing Traefik](Add-to-an-Existing-Traefik.md) instead of steps 1 and 2.
 2. [Label your apps](Label-Your-Apps.md): examples to copy for web, HTTPS, middlewares, TCP, UDP and load balancing.
 3. [Manage hosts](Manage-Hosts.md): add, list and remove hosts, and replace tokens.
 
