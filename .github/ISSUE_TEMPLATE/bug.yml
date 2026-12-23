@@ -1,0 +1,24 @@
+name: Bug
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How can it be reproduced?
+      description: Include the app's Traefik labels if they matter.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Logs
+      description: From "docker compose logs hub" and "docker compose logs agent". Remove tokens and private hostnames.
+      render: text
+  - type: input
+    attributes:
+      label: Versions
+      description: LabelHop ("/labelhop version"), Traefik and Docker

@@ -1,0 +1,30 @@
+name: Labels
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+# Each run reads the current labels, so only the newest one matters.
+concurrency:
+  group: labels-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  labels:
+    name: Check labels
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/check-labels.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.head_ref }}
+          ACTION: ${{ github.event.action }}
+          # Workflows for pull requests from forks get a read-only token.
+          CAN_LABEL: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
