@@ -32,6 +32,8 @@ Add one of these labels to a pull request before you merge it:
 
 Merging then runs the tests, publishes the container image for Intel/AMD and ARM machines, and creates a GitHub release with the next version number. The image is `ghcr.io/thelosmos/labelhop`, tagged with the version and `latest`.
 
+Every release belongs to the pull request that published it. If PR #12 publishes 1.5.0, the release is titled "v1.5.0 (PR #12)" and links to it, and the image also gets the tag `pr-12`. Commits pushed straight to `main` never publish a version.
+
 A release contains everything merged since the previous one, so choose the label for the biggest change among them. Its notes list each pull request under a heading that comes from its label.
 
 A pull request without a release label is merged and waits for the next release.
