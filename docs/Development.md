@@ -36,12 +36,10 @@ You don't need Docker to run the tests. `internal/hub/tunnel_test.go` runs a rea
 - When messages between agent and hub change incompatibly, raise the number in `wire.ALPN`. Old and new versions then refuse to connect to each other, which avoids misread messages.
 - Update `docs` in the same change as the code.
 
-## Publish the wiki
+## The wiki
 
-Edit the pages in `docs`. Don't edit them in the wiki, because the next publish overwrites them. Then run:
+Edit the pages in `docs`. Don't edit them in the wiki, because the next change to `docs` overwrites them.
 
-```sh
-scripts/publish-wiki.sh
-```
+The Wiki workflow copies `docs` to the wiki when a change reaches `main`. To run it by hand, open **Actions → Wiki → Run workflow**.
 
-The script needs a wiki that has at least one page. Turn the wiki on under **Settings → General → Features → Wikis**, then create the first page on the **Wiki** tab.
+A fork needs its own wiki with at least one page. Turn it on under **Settings → General → Features → Wikis**, then create the first page on the **Wiki** tab.
