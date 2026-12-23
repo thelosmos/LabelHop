@@ -2,7 +2,7 @@
 
 You add one container and change where Traefik looks for Docker. Traefik keeps its version, entrypoints, certificates and other providers.
 
-First [get the files and sign in](Getting-Started.md#1-get-the-files-and-sign-in) on the Traefik host. Keep a copy of your current Compose file in case you want to go back.
+Keep a copy of your current Compose file in case you want to go back.
 
 ## 1. Add the hub
 

@@ -7,42 +7,29 @@ In this guide you set up a Traefik host and one remote host, then open an app th
 You need:
 
 - Docker with the Compose plugin on both machines (`docker compose version` prints a version)
-- Git on the Traefik host
-- A GitHub account that can open the LabelHop repository
 - Both machines on the same LAN, and the LAN address of the Traefik host
 
 The examples use `192.168.1.10` for the Traefik host and `media-server` for the remote one. Replace them with your own.
 
-> If you already run Traefik, do step 1, then [Add to an existing Traefik](Add-to-an-Existing-Traefik.md), and come back for step 3.
+> If you already run Traefik, follow [Add to an existing Traefik](Add-to-an-Existing-Traefik.md) instead of steps 1 and 2, and come back for step 3.
 
-## 1. Get the files and sign in
+## 1. Get the Compose file
 
-On the Traefik host, get the example files:
+On the Traefik host, make a folder and download the example Compose file:
 
 ```sh
-git clone https://github.com/thelosmos/LabelHop.git
-cd LabelHop
+mkdir labelhop
+cd labelhop
+curl -fLO https://raw.githubusercontent.com/thelosmos/LabelHop/main/examples/gateway/compose.yml
 ```
 
-Docker downloads the LabelHop image from GitHub. The image is private, so each machine has to sign in once:
-
-1. On GitHub, [create a personal access token (classic)](https://github.com/settings/tokens/new?scopes=read:packages&description=LabelHop+image). Select only the `read:packages` scope.
-2. On the Traefik host, sign in with your GitHub username. When Docker asks for a password, paste the token:
-
-   ```sh
-   docker login ghcr.io -u YOUR_GITHUB_USERNAME
-   ```
-
-It answers `Login Succeeded`. Sign in as the same user that runs `docker compose`, so if you use `sudo` for one, use it for both.
-
-This token only downloads images. It has nothing to do with the LabelHop token that you create in step 3. See [Security](Security.md#the-github-token) for where Docker keeps it.
+It runs Traefik and the hub. Docker downloads the LabelHop image when you start them, so there is nothing to build.
 
 ## 2. Start Traefik and the hub
 
-Still on the Traefik host:
+Still in that folder, with the LAN address of this host:
 
 ```sh
-cd examples/gateway
 echo "LAN_IP=192.168.1.10" > .env
 docker compose up -d
 ```
@@ -67,26 +54,22 @@ It prints one line that starts with `lh1.media-server.` Copy the whole line now,
 
 ## 4. Prepare the remote host
 
-On the Traefik host, in the `LabelHop` directory, copy the agent's files over:
+On the remote host, make a folder and download the agent's Compose file and an example app:
 
 ```sh
-scp -r examples/remote you@media-server:labelhop-agent
-```
-
-Then sign in on the remote host, as you did in step 1:
-
-```sh
-docker login ghcr.io -u YOUR_GITHUB_USERNAME
+mkdir labelhop-agent
+cd labelhop-agent
+curl -fLO https://raw.githubusercontent.com/thelosmos/LabelHop/main/examples/remote/compose.yml
+curl -fLO https://raw.githubusercontent.com/thelosmos/LabelHop/main/examples/remote/whoami.yml
 ```
 
 The image works on both Intel/AMD and ARM machines, such as a Raspberry Pi with a 64-bit system.
 
 ## 5. Start the agent
 
-On the remote host:
+In the same folder on the remote host:
 
 ```sh
-cd labelhop-agent
 nano .env
 ```
 

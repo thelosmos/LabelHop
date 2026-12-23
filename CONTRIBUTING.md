@@ -14,7 +14,7 @@ Changes reach `main` through pull requests. Labels say what kind of change each 
    | `chore/…` | `maintenance` |
    | `security/…` | `security` |
 
-2. Open a pull request. The label is added for you, along with `area: hub` or `area: agent` if those parts changed. You can correct the labels at any time.
+2. Open a pull request. The label is added for you, along with `area: hub` or `area: agent` if those parts changed. You can correct the labels at any time. If you work from a fork, a maintainer adds them.
 3. Wait for the checks. They run the tests, build the image, and make sure that the pull request has a kind and no more than one release label.
 4. Squash and merge, then delete the branch. The pull request's title becomes a line in the release notes, so write it for the people who read those.
 

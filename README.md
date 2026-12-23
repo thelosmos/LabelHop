@@ -12,6 +12,10 @@ Each remote host runs an agent, which opens one encrypted connection to a hub ne
 
 The hub gives Traefik a Docker API that lists the containers on every host. Traefik's own Docker provider reads the labels from it, so routers, middlewares, `name@docker` references, health checks, default rules, constraints, load balancing, TCP and UDP behave as they do for local containers. For a remote container, the hub replaces the address and ports with its own and forwards what arrives there.
 
+> LabelHop is an independent project. It is not affiliated with or endorsed by Traefik Labs.
+>
+> It has not had an independent security review. Read [Security](docs/Security.md) before you use it.
+
 ## Documentation
 
 Start with [Getting started](docs/Getting-Started.md), or [add LabelHop to the Traefik you already run](docs/Add-to-an-Existing-Traefik.md).
@@ -33,14 +37,25 @@ Start with [Getting started](docs/Getting-Started.md), or [add LabelHop to the T
 On the Traefik host:
 
 ```sh
-docker login ghcr.io -u YOUR_GITHUB_USERNAME   # while the image is private
-cd examples/gateway
+mkdir labelhop && cd labelhop
+curl -fLO https://raw.githubusercontent.com/thelosmos/LabelHop/main/examples/gateway/compose.yml
 echo "LAN_IP=192.168.1.10" > .env      # this host's LAN address
 docker compose up -d
 docker compose exec hub /labelhop token create media-server
 ```
 
-On each remote host, sign in the same way, copy over `examples/remote`, put `LH_HUB` and `LH_TOKEN` in its `.env`, and start the agent with `docker compose up -d`. Then label your apps as usual.
+On each remote host, with the token in place of `lh1.…`:
+
+```sh
+mkdir labelhop-agent && cd labelhop-agent
+curl -fLO https://raw.githubusercontent.com/thelosmos/LabelHop/main/examples/remote/compose.yml
+echo "LH_HUB=192.168.1.10:7443" > .env
+echo "LH_TOKEN=lh1.…" >> .env
+chmod 600 .env
+docker compose up -d
+```
+
+Then label your apps as usual.
 
 ## Contributing
 
