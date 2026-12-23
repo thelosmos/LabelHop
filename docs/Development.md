@@ -25,21 +25,21 @@ go test -race ./...
 docker build -t labelhop .
 ```
 
-The tests need no Docker. `internal/hub/tunnel_test.go` runs a real hub and agent against an imitation of Docker.
+You don't need Docker to run the tests. `internal/hub/tunnel_test.go` runs a real hub and agent against an imitation of Docker.
 
 ## Conventions
 
 - Format with `gofmt`, and check with `go vet`.
 - Write [Go doc comments](https://go.dev/doc/comment) for every exported name, and for others where the purpose isn't obvious.
-- When messages between agent and hub change incompatibly, raise the number in `wire.ALPN`. Old and new versions then refuse each other instead of misbehaving.
-- Update `docs` in the same change.
+- When messages between agent and hub change incompatibly, raise the number in `wire.ALPN`. Old and new versions then refuse to connect to each other, which avoids misread messages.
+- Update `docs` in the same change as the code.
 
 ## Publish the wiki
 
-Edit the pages in `docs`, never in the wiki, where the next publish overwrites them. Then run:
+Edit the pages in `docs`. Don't edit them in the wiki, because the next publish overwrites them. Then run:
 
 ```sh
 scripts/publish-wiki.sh
 ```
 
-This needs a wiki that has at least one page. GitHub offers wikis for private repositories on paid plans only. Turn it on under **Settings → General → Features → Wikis**, then create the first page on the **Wiki** tab.
+The script needs a wiki that has at least one page. For private repositories, GitHub only offers wikis on paid plans. Turn the wiki on under **Settings → General → Features → Wikis**, then create the first page on the **Wiki** tab.
