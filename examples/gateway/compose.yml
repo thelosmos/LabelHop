@@ -17,8 +17,7 @@ services:
     networks: [proxy, hub]
 
   hub:
-    image: labelhop
-    build: ../..
+    image: ghcr.io/thelosmos/labelhop:latest
     command: hub
     restart: unless-stopped
     ports:

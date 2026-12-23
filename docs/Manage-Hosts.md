@@ -10,7 +10,7 @@ docker compose exec hub /labelhop token create media-server
 
 A name can have 1 to 63 lowercase letters, digits or hyphens. Create a separate token for each host, because two hosts that share one keep disconnecting each other.
 
-Then follow [Getting started, step 4](Getting-Started.md#4-copy-the-image-and-the-agents-files-to-the-remote-host).
+Then follow [Getting started, step 4](Getting-Started.md#4-prepare-the-remote-host).
 
 ## See what is connected
 
@@ -38,7 +38,7 @@ docker compose exec hub /labelhop token revoke media-server
 docker compose exec hub /labelhop token create media-server
 ```
 
-Put the new token in the agent's `.env` and run `docker compose up -d --no-build` there. The host's apps are unavailable until the agent reconnects.
+Put the new token in the agent's `.env` and run `docker compose up -d` there. The host's apps are unavailable until the agent reconnects.
 
 ## Take a host down for maintenance
 
